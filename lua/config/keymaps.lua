@@ -1,11 +1,21 @@
-
 local keymap = vim.keymap.set
 local opts = { noremap = true, silent = true }
+--
+-- grt — Jump to type definition (vim.lsp.buf.type_definition())
+-- gri — Jump to implementation (vim.lsp.buf.implementation())
+-- grr — List references (vim.lsp.buf.references())
+-- grn — Rename symbol (vim.lsp.buf.rename())
+-- gra — Show code actions (vim.lsp.buf.code_action(), Normal & Visual mode)
+-- grx — Run CodeLens (vim.lsp.codelens.run())
+-- gO — List document symbols (vim.lsp.buf.document_symbol())
+-- CTRL-S — Show signature help (vim.lsp.buf.signature_help(), Insert mode)
+-- K — Show hover documentation (vim.lsp.buf.hover())
+-- CTRL-] — Jump to definition (via tagfunc when an LSP server
 
 -- general
-keymap("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
-keymap("n", "<leader>e", "<cmd>Ex<cr>", { desc = "Open File Tree" })
-keymap("n", "<leader>il", "<cmd>edit $MYVIMRC<cr>", { desc = "Edit init.lua" })
+-- keymap("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
+-- keymap("n", "<leader>e", "<cmd>Ex<cr>", { desc = "Open File Tree" })
+-- keymap("n", "<leader>il", "<cmd>edit $MYVIMRC<cr>", { desc = "Edit init.lua" })
 
 -- search
 keymap("n", "<leader>nh", "<cmd>nohlsearch<cr>", {
@@ -25,6 +35,8 @@ keymap("n", "<leader>sx", "<cmd>close<cr>", {
   desc = "Close current split",
 })
 
+-- <C-w>c -> :close current split
+-- <C-w>o  :on close all splits but keep the current
 -- split navigation
 -- keymap("n", "<leader>h", "<C-w>h", { desc = "Move to left split" })
 -- keymap("n", "<leader>j", "<C-w>j", { desc = "Move to bottom split" })
@@ -70,15 +82,45 @@ keymap("n", "<leader>cd", function()
   vim.diagnostic.open_float(nil, {
     focus = false,
     scope = "line",
+    border = "rounded",
+    source = "if_many",
+    header = "",
+    prefix = "",
   })
 end, { desc = "Show line diagnostics" })
 
+-- Next diagnostic + show details
 keymap("n", "]d", function()
-  vim.diagnostic.jump({ count = 1 })
+  vim.diagnostic.jump({
+    count = 1,
+    on_jump = function()
+      vim.diagnostic.open_float(nil, {
+        focus = false,
+        scope = "line",
+        border = "rounded",
+        source = "if_many",
+        header = "",
+        prefix = "",
+      })
+    end,
+  })
 end, { desc = "Next diagnostic" })
 
+-- Previous diagnostic + show details
 keymap("n", "[d", function()
-  vim.diagnostic.jump({ count = -1 })
+  vim.diagnostic.jump({
+    count = -1,
+    on_jump = function()
+      vim.diagnostic.open_float(nil, {
+        focus = false,
+        scope = "line",
+        border = "rounded",
+        source = "if_many",
+        header = "",
+        prefix = "",
+      })
+    end,
+  })
 end, { desc = "Previous diagnostic" })
 
 keymap("n", "<leader>cl", function()
@@ -102,13 +144,19 @@ keymap("n", "<leader>pe", "<cmd>Oil<cr>", {
   desc = "Open parent directory",
 })
 -- Git hunks navigation
+-- Next Git hunk + preview
 keymap("n", "]g", function()
-  require("gitsigns").nav_hunk("next")
-end, { desc = "Next Git change" })
+  require("gitsigns").nav_hunk("next", {
+    preview = true,
+  })
+end, { desc = "Next Git hunk" })
 
+-- Previous Git hunk + preview
 keymap("n", "[g", function()
-  require("gitsigns").nav_hunk("prev")
-end, { desc = "Previous Git change" })
+  require("gitsigns").nav_hunk("prev", {
+    preview = true,
+  })
+end, { desc = "Previous Git hunk" })
 
 
 -- formatting
@@ -118,3 +166,7 @@ keymap("n", "<leader>pf", function()
     lsp_format = "fallback",
   })
 end, { desc = "Format current file" })
+-- Preview current Git hunk
+keymap("n", "<leader>cg", function()
+  require("gitsigns").preview_hunk()
+end, { desc = "Preview Git hunk" })

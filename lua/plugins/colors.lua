@@ -1,44 +1,92 @@
 return {
-  "rose-pine/neovim",
-  dependencies = { "rktjmp/lush.nvim" },
-  name = "rose-pine",
-  priority = 1000,
-  lazy = false,
-  config = function()
-    vim.cmd("colorscheme rose-pine")
-    vim.api.nvim_set_hl(0, "Normal", {
-      bg = "#000000",
-      ctermbg = "NONE",
-    })
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    lazy = false,
+    priority = 1000,
 
-    vim.api.nvim_set_hl(0, "FloatNormal", {
-      bg = "#000000",
-      ctermbg = "NONE",
-    })
+    config = function()
+      require("rose-pine").setup({
+        variant = "moon",
+        dark_variant = "moon",
 
-    vim.api.nvim_set_hl(0, "StatusLine", {
-      fg = "#ffffff",
-      bg = "NONE",
-      ctermfg = "white",
-      ctermbg = "NONE",
-    })
-    vim.api.nvim_set_hl(0, "NonText", {
-      fg = "#555555",
-      bg = "#000000",
-      ctermfg = "darkgray",
-      ctermbg = "black",
-    })
-    vim.api.nvim_set_hl(0, "EndOfBuffer", {
-      fg = "#000000",
-      bg = "#000000",
-      ctermfg = "black",
-      ctermbg = "black",
-    })
-    -- Line numbers 
-     vim.api.nvim_set_hl(0, "LineNr", { fg = "#555555", bg = "#000000", ctermfg = "darkgray", ctermbg = "black", })
-    -- Current line number 
-     vim.api.nvim_set_hl(0, "CursorLineNr", { fg = "#ffffff", bg = "#000000", ctermfg = "white", ctermbg = "black", }) 
-    -- Sign column (LSP errors/warnings/hints + Git signs)
-    vim.api.nvim_set_hl(0, "SignColumn", { bg = "#000000", ctermbg = "black", })
-  end,
+        styles = {
+          bold = false,
+          italic = false,
+          transparency = false,
+        },
+      })
+
+      vim.cmd.colorscheme("rose-pine")
+
+      -- ==========================================
+      -- PURE BLACK BACKGROUND
+      -- ==========================================
+
+      local black_groups = {
+        -- Editor
+        "Normal",
+        "NormalNC",
+        -- "NormalFloat",
+
+        -- Line numbers and signs
+        "SignColumn",
+        "FoldColumn",
+        "LineNr",
+        "CursorLineNr",
+        "CursorLine",
+        "EndOfBuffer",
+
+        -- Statusline and tabline
+        "StatusLine",
+        "StatusLineNC",
+        "TabLine",
+        "TabLineFill",
+        "TabLineSel",
+
+        -- Completion menu
+        "Pmenu",
+        "PmenuSbar",
+        "PmenuThumb",
+
+        -- Window separators
+        "WinSeparator",
+
+        -- Neo-tree
+        "NeoTreeNormal",
+        "NeoTreeNormalNC",
+
+        -- Oil
+        "OilNormal",
+      }
+
+      local function set_black_background()
+        for _, group in ipairs(black_groups) do
+          local hl = vim.api.nvim_get_hl(0, {
+            name = group,
+            link = false,
+          })
+
+          -- Preserve foreground and other highlight attributes
+          hl.bg = "#000000"
+
+          vim.api.nvim_set_hl(0, group, hl)
+        end
+      end
+
+      set_black_background()
+
+      -- ==========================================
+      -- REAPPLY AFTER COLORSCHEME CHANGES
+      -- ==========================================
+
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        group = vim.api.nvim_create_augroup(
+          "BlackBackground",
+          { clear = true }
+        ),
+        callback = set_black_background,
+      })
+    end,
+  },
 }

@@ -18,13 +18,18 @@ return {
   config = function()
     require("fzf-lua").setup({
       winopts = {
-        height = 0.35,
-        width = 0.6,
-        row = 0.3,
+        height = 0.65,
+        width = 0.85,
+        row = 0.5,
         col = 0.5,
+
+        preview = {
+          layout = "flex",
+          horizontal = "right:60%",
+          vertical = "down:60%",
+        },
       },
 
-      -- Ignore these patterns across file-based pickers
       file_ignore_patterns = {
         "node_modules/",
         "%.git/",
