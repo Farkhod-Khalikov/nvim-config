@@ -1,6 +1,15 @@
 local keymap = vim.keymap.set
 local opts = { noremap = true, silent = true }
---
+
+local diagnostic_float_opts = {
+  focus = false,
+  scope = "line",
+  border = "none",
+  source = "if_many",
+  header = "",
+  prefix = "",
+}
+-- :lsp restart (restarts all attached lsp servers)
 -- grt — Jump to type definition (vim.lsp.buf.type_definition())
 -- gri — Jump to implementation (vim.lsp.buf.implementation())
 -- grr — List references (vim.lsp.buf.references())
@@ -60,7 +69,7 @@ keymap("n", "<S-h>", "<cmd>bp<cr>", {
   desc = "Previous buffer",
 })
 
-keymap("n", "<leader>bd", "<cmd>bdelete<cr>", {
+keymap("n", "<leader>q", "<cmd>bdelete<cr>", {
   desc = "Close buffer",
 })
 
@@ -82,7 +91,7 @@ keymap("n", "<leader>cd", function()
   vim.diagnostic.open_float(nil, {
     focus = false,
     scope = "line",
-    border = "rounded",
+    border = "none",
     source = "if_many",
     header = "",
     prefix = "",
@@ -94,31 +103,16 @@ keymap("n", "]d", function()
   vim.diagnostic.jump({
     count = 1,
     on_jump = function()
-      vim.diagnostic.open_float(nil, {
-        focus = false,
-        scope = "line",
-        border = "rounded",
-        source = "if_many",
-        header = "",
-        prefix = "",
-      })
+      vim.diagnostic.open_float(nil, diagnostic_float_opts)
     end,
   })
 end, { desc = "Next diagnostic" })
 
--- Previous diagnostic + show details
 keymap("n", "[d", function()
   vim.diagnostic.jump({
     count = -1,
     on_jump = function()
-      vim.diagnostic.open_float(nil, {
-        focus = false,
-        scope = "line",
-        border = "rounded",
-        source = "if_many",
-        header = "",
-        prefix = "",
-      })
+      vim.diagnostic.open_float(nil, diagnostic_float_opts)
     end,
   })
 end, { desc = "Previous diagnostic" })
@@ -130,7 +124,7 @@ end, { desc = "Diagnostic location list" })
 -- LSP hover
 keymap("n", "K", function()
   vim.lsp.buf.hover({
-    -- border = "single",
+    border = "none",
     close_events = {
       "CursorMoved",
       "BufLeave",
@@ -140,10 +134,9 @@ keymap("n", "K", function()
 end, { desc = "LSP hover" })
 
 -- Oil file explorer
-keymap("n", "<leader>pe", "<cmd>Oil<cr>", {
+keymap("n", "<leader>e", "<cmd>Oil<cr>", {
   desc = "Open parent directory",
 })
--- Git hunks navigation
 -- Next Git hunk + preview
 keymap("n", "]g", function()
   require("gitsigns").nav_hunk("next", {
@@ -170,3 +163,9 @@ end, { desc = "Format current file" })
 keymap("n", "<leader>cg", function()
   require("gitsigns").preview_hunk()
 end, { desc = "Preview Git hunk" })
+
+-- Open terminal in bottom split
+vim.keymap.set("n", "<leader>tt", function()
+  vim.cmd("botright 12split | terminal")
+  vim.cmd("startinsert")
+end, { desc = "Open terminal" })

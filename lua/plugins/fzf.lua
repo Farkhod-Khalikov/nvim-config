@@ -17,18 +17,18 @@ return {
 
   config = function()
     require("fzf-lua").setup({
-      winopts = {
-        height = 0.65,
-        width = 0.85,
-        row = 0.5,
-        col = 0.5,
+      -- winopts = {
+      --   height = 0.65,
+      --   width = 0.85,
+      --   row = 0.5,
+      --   col = 0.5,
 
-        preview = {
-          layout = "flex",
-          horizontal = "right:60%",
-          vertical = "down:60%",
-        },
-      },
+      --   preview = {
+      --     layout = "flex",
+      --     horizontal = "right:60%",
+      --     vertical = "down:60%",
+      --   },
+      -- },
 
       file_ignore_patterns = {
         "node_modules/",

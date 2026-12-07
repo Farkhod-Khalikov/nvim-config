@@ -7,8 +7,8 @@ return {
 
     config = function()
       require("rose-pine").setup({
-        variant = "moon",
-        dark_variant = "moon",
+        variant = "main",
+        dark_variant = "main",
 
         styles = {
           bold = false,
@@ -26,7 +26,7 @@ return {
       local black_groups = {
         -- Editor
         "Normal",
-        "NormalNC",
+        -- "NormalNC",
         -- "NormalFloat",
 
         -- Line numbers and signs
@@ -53,8 +53,8 @@ return {
         "WinSeparator",
 
         -- Neo-tree
-        "NeoTreeNormal",
-        "NeoTreeNormalNC",
+        -- "NeoTreeNormal",
+        -- "NeoTreeNormalNC",
 
         -- Oil
         "OilNormal",
