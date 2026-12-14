@@ -1,5 +1,6 @@
-return {
-  {
+return
+{
+
     "rose-pine/neovim",
     name = "rose-pine",
     lazy = false,
@@ -45,12 +46,12 @@ return {
         "TabLineSel",
 
         -- Completion menu
-        "Pmenu",
-        "PmenuSbar",
-        "PmenuThumb",
+        -- "Pmenu",
+        -- "PmenuSbar",
+        -- "PmenuThumb",
 
         -- Window separators
-        "WinSeparator",
+        -- "WinSeparator",
 
         -- Neo-tree
         -- "NeoTreeNormal",
@@ -76,10 +77,6 @@ return {
 
       set_black_background()
 
-      -- ==========================================
-      -- REAPPLY AFTER COLORSCHEME CHANGES
-      -- ==========================================
-
       vim.api.nvim_create_autocmd("ColorScheme", {
         group = vim.api.nvim_create_augroup(
           "BlackBackground",
@@ -88,5 +85,4 @@ return {
         callback = set_black_background,
       })
     end,
-  },
 }

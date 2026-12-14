@@ -35,7 +35,7 @@ return {
         mini = {
           enabled = true,
         },
-        bufferline = true,
+        bufferline = false,
         lualine = true,
         fzf = true,
         render_markdown = true,
